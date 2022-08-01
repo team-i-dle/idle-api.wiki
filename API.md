@@ -101,7 +101,7 @@
        {
          "criteria_name": "연봉",
          "score": 2,
-         "desc": "연봉이 중요해"
+         "desc": "5000"
        },
        {
          "criteria_name": "산업군",
