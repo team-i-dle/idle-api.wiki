@@ -33,7 +33,7 @@
 
 
 
-1. URL : GET /api/v1/member/{memberId}/keyword
+1. URL : GET /api/v1/member/{number:memberId}/keyword
 
 2. RequestBody
 
@@ -75,7 +75,7 @@
 
    | 이름          | 타입   | 필수 | 설명     | 비고 |
    | ------------- | :----- | ---- | -------- | ---- |
-   | member_id     | long   | O    | 회원 ID  |      |
+   | member_id     | number | O    | 회원 ID  |      |
    | criteria_name | string | O    | 키워드명 |      |
    | scroe         | number | O    | 점수     |      |
    | desc          | string |      | 설명     |      |
