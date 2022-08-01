@@ -33,7 +33,7 @@
 
 
 
-1. URL : GET /api/v1/member/{number:memberId}/keyword
+1. URL : GET /api/v1/member/{number:member_id}/keyword
 
 2. RequestBody
 
