@@ -80,63 +80,67 @@
 
 ## 1. 채용공고 신규 생성
 
-- 채용공고 신규 생성 API는 회원 ID와 키워드별 점수 리스트를 포함하여 요청한다.
+- 채용공고 신규 생성 API는 회원 ID, 제목, 채용 공고 url과 키워드별 점수, 설명 리스트를 포함하여 요청한다.
 - `score` 는 상(3), 중(2), 하(1)로 변환하여 전달한다.
 
 1. URL : POST /api/v1/notice
 
 2. RequestBody
 
-   | 이름          | 타입   | 필수 | 설명     | 비고 |
-   | ------------- | :----- | ---- | -------- | ---- |
-   | member_id     | number | O    | 회원 ID  |      |
-   | criteria_name | string | O    | 키워드명 |      |
-   | scroe         | number | O    | 점수     |      |
-   | desc          | string |      | 설명     |      |
+   | 이름          | 타입   | 필수 | 설명         | 비고 |
+   | ------------- | :----- | ---- | ------------ | ---- |
+   | member_id     | number | O    | 회원 ID      |      |
+   | title         | string | O    | 제목         |      |
+   | url           | string |      | 채용공고 url |      |
+   | criteria_name | string | O    | 키워드명     |      |
+   | scroe         | number | O    | 점수         |      |
+   | description   | string |      | 설명         |      |
 
    ```json
    {
      "member_id": 1,
+     "title" : "현대 오토에버 연구개발 부문 프로젝트 수행 경력 채용",
+     "url" : "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=109274",
      "criteria": [
        {
          "criteria_name": "연봉",
          "score": 2,
-         "desc": "5000"
+         "description": "5000"
        },
        {
          "criteria_name": "산업군",
          "score": 3,
-         "desc": ""
+         "description": ""
        },
        {
          "criteria_name": "위치(거리)",
          "score": 3,
-         "desc": ""
+         "description": ""
        },
        {
          "criteria_name": "워라밸",
          "score": 1,
-         "desc": ""
+         "description": ""
        },
        {
          "criteria_name": "네임밸류",
          "score": 2,
-         "desc": "네임밸류 중요함"
+         "description": "네임밸류 중요함"
        },
        {
          "criteria_name": "(회사)성장 가능성",
          "score": 1,
-         "desc": "회사 성장성은 낮음"
+         "description": "회사 성장성은 낮음"
        },
        {
          "criteria_name": "사내문화",
          "score": 3,
-         "desc": "자유로운 문화"
+         "description": "자유로운 문화"
        },
        {
          "criteria_name": "복지",
          "score": 1,
-         "desc": "복지 없음"
+         "description": "복지 없음"
        }
      ]
    }
