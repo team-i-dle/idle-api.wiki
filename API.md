@@ -354,7 +354,7 @@
 
 ## 4. 채용공고 리스트 (개발중)
 
-1. URL : DELETE /api/v1/member/{number:memberId}/notice
+1. URL : GET /api/v1/member/{number:memberId}/notice
 2. RequestBody
    - 없음
 3. ResponseBody
