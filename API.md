@@ -83,13 +83,18 @@
 - 채용공고 신규 생성 API는 회원 ID, 제목, 채용 공고 url과 키워드별 점수, 설명 리스트를 포함하여 요청한다.
 - `score` 는 상(3), 중(2), 하(1)로 변환하여 전달한다.
 
-1. URL : POST /api/v1/notice
+1. URL : POST /api/v1/notice?memberId={number:memberId}
 
-2. RequestBody
+2. RequestParam
+
+   | 이름      | 타입   | 필수 | 설명    | 비고 |
+   | --------- | :----- | ---- | ------- | ---- |
+   | member_id | number | O    | 회원 ID |      |
+
+3. RequestBody
 
    | 이름          | 타입   | 필수 | 설명         | 비고 |
    | ------------- | :----- | ---- | ------------ | ---- |
-   | member_id     | number | O    | 회원 ID      |      |
    | title         | string | O    | 제목         |      |
    | url           | string |      | 채용공고 url |      |
    | criteria_name | string | O    | 키워드명     |      |
@@ -98,63 +103,258 @@
 
    ```json
    {
-     "member_id": 1,
-     "title" : "현대 오토에버 연구개발 부문 프로젝트 수행 경력 채용",
-     "url" : "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=109274",
-     "criteria": [
+     "title" : "오토에버 데이터플랫폼/기준정보 부문 경력 채용",
+     "url" : "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=86226",
+     "notice_criteria": [
        {
          "criteria_name": "연봉",
-         "score": 2,
-         "description": "5000"
+         "score": 3,
+         "description": "7000"
        },
        {
          "criteria_name": "산업군",
-         "score": 3,
-         "description": ""
+         "score": 1,
+         "description": "SI업체"
        },
        {
          "criteria_name": "위치(거리)",
-         "score": 3,
-         "description": ""
+         "score": 1,
+         "description": "양재동"
        },
        {
          "criteria_name": "워라밸",
          "score": 1,
-         "description": ""
+         "description": "헬"
        },
        {
          "criteria_name": "네임밸류",
          "score": 2,
-         "description": "네임밸류 중요함"
+         "description": "대표 SI"
        },
        {
          "criteria_name": "(회사)성장 가능성",
          "score": 1,
-         "description": "회사 성장성은 낮음"
+         "description": "없음"
        },
        {
          "criteria_name": "사내문화",
-         "score": 3,
-         "description": "자유로운 문화"
+         "score": 2,
+         "description": "나름 젊음"
        },
        {
          "criteria_name": "복지",
-         "score": 1,
-         "description": "복지 없음"
+         "score": 3,
+         "description": "차량 할인"
        }
      ]
    }
    ```
 
-3. ResponseBody
+4. ResponseBody
+
+   | 이름               | 타입   | 필수 | 설명                      | 비고 |
+   | ------------------ | :----- | ---- | ------------------------- | ---- |
+   | notice_id          | number | O    | 저장된 채용공고 ID        |      |
+   | title              | string | O    | 제목                      |      |
+   | url                | string |      | 채용공고 url              |      |
+   | notice_criteria_id | number | O    | 저장된 채용공고 키워드 ID |      |
+   | criteria_name      | string | O    | 키워드명                  |      |
+   | scroe              | number | O    | 점수                      |      |
+   | description        | string |      | 설명                      |      |
 
    ```json
-   미정
+   {
+       "success": true,
+       "response": {
+           "notice_id": 12,
+           "title": "오토에버 데이터플랫폼/기준정보 부문 경력 채용",
+           "url": "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=86226",
+           "notice_criteria": [
+               {
+                   "criteria_name": "연봉",
+                   "score": 3,
+                   "description": "7000",
+                   "notice_criteria_id": 89
+               },
+               {
+                   "criteria_name": "산업군",
+                   "score": 1,
+                   "description": "SI업체",
+                   "notice_criteria_id": 90
+               },
+               {
+                   "criteria_name": "위치(거리)",
+                   "score": 1,
+                   "description": "양재동",
+                   "notice_criteria_id": 91
+               },
+               {
+                   "criteria_name": "워라밸",
+                   "score": 1,
+                   "description": "헬",
+                   "notice_criteria_id": 92
+               },
+               {
+                   "criteria_name": "네임밸류",
+                   "score": 2,
+                   "description": "대표 SI",
+                   "notice_criteria_id": 93
+               },
+               {
+                   "criteria_name": "(회사)성장 가능성",
+                   "score": 1,
+                   "description": "없음",
+                   "notice_criteria_id": 94
+               },
+               {
+                   "criteria_name": "사내문화",
+                   "score": 2,
+                   "description": "나름 젊음",
+                   "notice_criteria_id": 95
+               },
+               {
+                   "criteria_name": "복지",
+                   "score": 3,
+                   "description": "차량 할인",
+                   "notice_criteria_id": 96
+               }
+           ]
+       },
+       "error": null
+   }
    ```
 
-## 2. 채용공고 수정
+   ```json
+   {
+       "success": false,
+       "response": null,
+       "error": {
+           "status": 409,
+           "message": "같은 이름의 채용공고가 존재합니다."
+       }
+   }
+   ```
+
+   
+
+## 2. 채용공고 상세 조회
+
+1. URL : GET /api/v1/notice/{number:noticeId}
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   | 이름               | 타입   | 필수 | 설명               | 비고 |
+   | ------------------ | :----- | ---- | ------------------ | ---- |
+   | notice_id          | number | O    | 채용공고 ID        |      |
+   | title              | string | O    | 제목               |      |
+   | url                | string |      | 채용공고 url       |      |
+   | notice_criteria_id | number | O    | 채용공고 키워드 ID |      |
+   | criteria_name      | string | O    | 키워드명           |      |
+   | scroe              | number | O    | 점수               |      |
+   | description        | string |      | 설명               |      |
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "notice_id": 12,
+           "title": "오토에버 데이터플랫폼/기준정보 부문 경력 채용",
+           "url": "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=86226",
+           "notice_criteria": [
+               {
+                   "criteria_name": "연봉",
+                   "score": 3,
+                   "description": "7000",
+                   "notice_criteria_id": 89
+               },
+               {
+                   "criteria_name": "산업군",
+                   "score": 1,
+                   "description": "SI업체",
+                   "notice_criteria_id": 90
+               },
+               {
+                   "criteria_name": "위치(거리)",
+                   "score": 1,
+                   "description": "양재동",
+                   "notice_criteria_id": 91
+               },
+               {
+                   "criteria_name": "워라밸",
+                   "score": 1,
+                   "description": "헬",
+                   "notice_criteria_id": 92
+               },
+               {
+                   "criteria_name": "네임밸류",
+                   "score": 2,
+                   "description": "대표 SI",
+                   "notice_criteria_id": 93
+               },
+               {
+                   "criteria_name": "(회사)성장 가능성",
+                   "score": 1,
+                   "description": "없음",
+                   "notice_criteria_id": 94
+               },
+               {
+                   "criteria_name": "사내문화",
+                   "score": 2,
+                   "description": "나름 젊음",
+                   "notice_criteria_id": 95
+               },
+               {
+                   "criteria_name": "복지",
+                   "score": 3,
+                   "description": "차량 할인",
+                   "notice_criteria_id": 96
+               }
+           ]
+       },
+       "error": null
+   }
+   ```
+
+   
 
 ## 3. 채용공고 삭제
 
+1. URL : DELETE /api/v1/notice/{number:noticeId}
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": "(2) 삭제 완료 ",
+       "error": null
+   }
+   ```
+
+   ```json
+   {
+       "success": false,
+       "response": null,
+       "error": {
+           "status": 404,
+           "message": "채용공고 ID(1)는 존재하지 않습니다."
+       }
+   }
+   ```
+
+   
+
 ## 4. 채용공고 리스트
 
+1. URL : DELETE /api/v1/member/{number:memberId}/notice
+2. RequestBody
+   - 없음
+3. ResponseBody
