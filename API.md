@@ -70,7 +70,130 @@
    }
    ```
 
+
+
+
+## 4. 키워드 순서 변경
+
+- MVP 버전에서는 키워드 삭제 기능이 없으므로 used필드는 모두 true로 설정한다.
+- 사용자가 변경한 키워드만 RequestBody에 포함시켜 보내도 되지만, API는 우선 모든 키워드 정보를 보내는 것으로 정한다. (프론트와 상의하여 변경 가능)
+
+1. URL : POST /api/v1/member/{number:member_id}/keyword
+
+2. RequestParam
+
+   | 이름      | 타입   | 필수 | 설명    | 비고 |
+   | --------- | :----- | ---- | ------- | ---- |
+   | member_id | number | O    | 회원 ID |      |
+
+3. RequestBody
+
+   | 이름               | 타입    | 필수 | 설명             | 비고                     |
+   | ------------------ | :------ | ---- | ---------------- | ------------------------ |
+   | member_criteria_id | number  | O    | 회원별 키워드 ID |                          |
+   | criteria_name      | string  | O    | 키워드명         |                          |
+   | weight             | number  | O    | 가중치           |                          |
+   | used               | boolean | O    | 사용여부         | MVP 버전에서는 모두 true |
+
+   ```json
+   {
+       "member_criteria": [
+           {
+               "member_criteria_id": 3,
+               "criteria_name": "연봉",
+               "weight": 2,
+               "used": true
+           },
+           {
+               "member_criteria_id": 2,
+               "criteria_name": "산업군",
+               "weight": 1,
+               "used": true
+           },
+           {
+               "member_criteria_id": 5,
+               "criteria_name": "위치(거리)",
+               "weight": 4,
+               "used": true
+           },
+           {
+               "member_criteria_id": 6,
+               "criteria_name": "워라밸",
+               "weight": 3,
+               "used": true
+           },
+           {
+               "member_criteria_id": 4,
+               "criteria_name": "네임밸류",
+               "weight": 6,
+               "used": true
+           },
+           {
+               "member_criteria_id": 1,
+               "criteria_name": "(회사)성장 가능성",
+               "weight": 5,
+               "used": true
+           },
+           {
+               "member_criteria_id": 8,
+               "criteria_name": "사내문화",
+               "weight": 7,
+               "used": true
+           },
+           {
+               "member_criteria_id": 7,
+               "criteria_name": "복지",
+               "weight": 8,
+               "used": true
+           }
+       ]
+   }
+   ```
+
    
+
+4. ResponseBody
+
+   ```JSON
+   {
+       "success": true,
+       "response": [
+           {
+               "criteria_name": "연봉",
+               "member_criteria_id": 3
+           },
+           {
+               "criteria_name": "산업군",
+               "member_criteria_id": 2
+           },
+           {
+               "criteria_name": "워라밸",
+               "member_criteria_id": 6
+           },
+           {
+               "criteria_name": "위치(거리)",
+               "member_criteria_id": 5
+           },
+           {
+               "criteria_name": "(회사)성장 가능성",
+               "member_criteria_id": 1
+           },
+           {
+               "criteria_name": "네임밸류",
+               "member_criteria_id": 4
+           },
+           {
+               "criteria_name": "사내문화",
+               "member_criteria_id": 8
+           },
+           {
+               "criteria_name": "복지",
+               "member_criteria_id": 7
+           }
+       ],
+       "error": null
+   }
+   ```
 
    
 
@@ -103,50 +226,58 @@
 
    ```json
    {
-     "title" : "오토에버 데이터플랫폼/기준정보 부문 경력 채용",
-     "url" : "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=86226",
-     "notice_criteria": [
-       {
-         "criteria_name": "연봉",
-         "score": 3,
-         "description": "7000"
-       },
-       {
-         "criteria_name": "산업군",
-         "score": 1,
-         "description": "SI업체"
-       },
-       {
-         "criteria_name": "위치(거리)",
-         "score": 1,
-         "description": "양재동"
-       },
-       {
-         "criteria_name": "워라밸",
-         "score": 1,
-         "description": "헬"
-       },
-       {
-         "criteria_name": "네임밸류",
-         "score": 2,
-         "description": "대표 SI"
-       },
-       {
-         "criteria_name": "(회사)성장 가능성",
-         "score": 1,
-         "description": "없음"
-       },
-       {
-         "criteria_name": "사내문화",
-         "score": 2,
-         "description": "나름 젊음"
-       },
-       {
-         "criteria_name": "복지",
-         "score": 3,
-         "description": "차량 할인"
-       }
-     ]
+       "title": "8월 미원상사 및 관계사 각 부문 채용",
+       "url": "http://recruit.mwc.co.kr/sub02.php?mode=detail&nidx=198",
+       "notice_criteria": [
+           {
+               "member_criteria_id": 3,
+               "criteria_name": "연봉",
+               "score": 3,
+               "description": "3000"
+           },
+           {
+               "member_criteria_id": 2,
+               "criteria_name": "산업군",
+               "score": 1,
+               "description": "종합상사"
+           },
+           {
+               "member_criteria_id": 5,
+               "criteria_name": "위치(거리)",
+               "score": 1,
+               "description": "반월"
+           },
+           {
+               "member_criteria_id": 6,
+               "criteria_name": "워라밸",
+               "score": 3,
+               "description": "칼퇴"
+           },
+           {
+               "member_criteria_id": 4,
+               "criteria_name": "네임밸류",
+               "score": 1,
+               "description": ""
+           },
+           {
+               "member_criteria_id": 1,
+               "criteria_name": "(회사)성장 가능성",
+               "score": 1,
+               "description": "없음"
+           },
+           {
+               "member_criteria_id": 8,
+               "criteria_name": "사내문화",
+               "score": 1,
+               "description": "보수적임"
+           },
+           {
+               "member_criteria_id": 7,
+               "criteria_name": "복지",
+               "score": 1,
+               "description": "없음"
+           }
+       ]
    }
    ```
 
@@ -355,6 +486,13 @@
 ## 4. 채용공고 리스트 (개발중)
 
 1. URL : GET /api/v1/member/{number:memberId}/notice
+2. RequestBody
+   - 없음
+3. ResponseBody
+
+## 5. 채용공고 메타 타이틀 검색
+
+1. URL : GET /api/v1/notice/title/{string:url}
 2. RequestBody
    - 없음
 3. ResponseBody
