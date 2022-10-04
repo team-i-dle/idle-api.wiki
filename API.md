@@ -18,7 +18,7 @@
 | error    | object  | O    | 에러 응답 내용 |      |
 
 
-### 요청 URL : http://118.67.135.177:8080
+### 3. 요청 URL : http://118.67.135.177:8080
 
 
 # 1. 회원
@@ -46,34 +46,52 @@
 
    ```json
    {
-       "success": true,
-       "response": [
-           "연봉",
-           "산업군",
-           "위치(거리)",
-           "워라밸",
-           "네임밸류",
-           "(회사)성장 가능성",
-           "사내문화",
-           "복지"
-       ],
-       "error": null
+    "success": true,
+    "response": [
+        {
+            "weight": 8,
+            "member_criteria_id": 24,
+            "criteria_name": "사내문화"
+        },
+        {
+            "weight": 7,
+            "member_criteria_id": 23,
+            "criteria_name": "복지"
+        },
+        {
+            "weight": 6,
+            "member_criteria_id": 22,
+            "criteria_name": "워라밸"
+        },
+        {
+            "weight": 5,
+            "member_criteria_id": 21,
+            "criteria_name": "위치(거리)"
+        },
+        {
+            "weight": 4,
+            "member_criteria_id": 20,
+            "criteria_name": "네임밸류"
+        },
+        {
+            "weight": 3,
+            "member_criteria_id": 19,
+            "criteria_name": "연봉"
+        },
+        {
+            "weight": 2,
+            "member_criteria_id": 18,
+            "criteria_name": "산업군"
+        },
+        {
+            "weight": 1,
+            "member_criteria_id": 17,
+            "criteria_name": "(회사)성장 가능성"
+        }
+    ],
+    "error": null
    }
    ```
-
-   ```json
-   {
-     "success": false,
-     "response": null,
-     "error": {
-       "status": 404,
-       "message": "멤버 ID(2)는 존재하지 않습니다."
-     }
-   }
-   ```
-
-
-
 
 ## 4. 키워드 순서 변경
 
