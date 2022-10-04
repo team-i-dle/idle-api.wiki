@@ -93,7 +93,7 @@
    }
    ```
 
-## 4. 키워드 순서 변경
+## 4. 키워드 순서 변경 < 개발 소스 검토 중 >
 
 - MVP 버전에서는 키워드 삭제 기능이 없으므로 used필드는 모두 true로 설정한다.
 - 사용자가 변경한 키워드만 RequestBody에 포함시켜 보내도 되지만, API는 우선 모든 키워드 정보를 보내는 것으로 정한다. (프론트와 상의하여 변경 가능)
@@ -106,7 +106,7 @@
    | --------- | :----- | ---- | ------- | ---- |
    | member_id | number | O    | 회원 ID |      |
 
-3. RequestBody
+3. ResponseBody
 
    | 이름               | 타입    | 필수 | 설명             | 비고                     |
    | ------------------ | :------ | ---- | ---------------- | ------------------------ |
@@ -240,6 +240,7 @@
    | ------------- | :----- | ---- | ------------ | ---- |
    | title         | string | O    | 제목         |      |
    | url           | string |      | 채용공고 url |      |
+   | salary        | number |      | 연봉         |      |
    | criteria_name | string | O    | 키워드명     |      |
    | scroe         | number | O    | 점수         |      |
    | description   | string |      | 설명         |      |
@@ -248,6 +249,7 @@
    {
        "title": "8월 미원상사 및 관계사 각 부문 채용",
        "url": "http://recruit.mwc.co.kr/sub02.php?mode=detail&nidx=198",
+       "salary": 3000,
        "notice_criteria": [
            {
                "member_criteria_id": 3,
@@ -308,6 +310,7 @@
    | notice_id          | number | O    | 저장된 채용공고 ID        |      |
    | title              | string | O    | 제목                      |      |
    | url                | string |      | 채용공고 url              |      |
+   | salary             | number |      | 연봉                     |      |
    | notice_criteria_id | number | O    | 저장된 채용공고 키워드 ID |      |
    | criteria_name      | string | O    | 키워드명                  |      |
    | scroe              | number | O    | 점수                      |      |
@@ -315,63 +318,64 @@
 
    ```json
    {
-       "success": true,
-       "response": {
-           "notice_id": 12,
-           "title": "오토에버 데이터플랫폼/기준정보 부문 경력 채용",
-           "url": "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=86226",
-           "notice_criteria": [
-               {
-                   "criteria_name": "연봉",
-                   "score": 3,
-                   "description": "7000",
-                   "notice_criteria_id": 89
-               },
-               {
-                   "criteria_name": "산업군",
-                   "score": 1,
-                   "description": "SI업체",
-                   "notice_criteria_id": 90
-               },
-               {
-                   "criteria_name": "위치(거리)",
-                   "score": 1,
-                   "description": "양재동",
-                   "notice_criteria_id": 91
-               },
-               {
-                   "criteria_name": "워라밸",
-                   "score": 1,
-                   "description": "헬",
-                   "notice_criteria_id": 92
-               },
-               {
-                   "criteria_name": "네임밸류",
-                   "score": 2,
-                   "description": "대표 SI",
-                   "notice_criteria_id": 93
-               },
-               {
-                   "criteria_name": "(회사)성장 가능성",
-                   "score": 1,
-                   "description": "없음",
-                   "notice_criteria_id": 94
-               },
-               {
-                   "criteria_name": "사내문화",
-                   "score": 2,
-                   "description": "나름 젊음",
-                   "notice_criteria_id": 95
-               },
-               {
-                   "criteria_name": "복지",
-                   "score": 3,
-                   "description": "차량 할인",
-                   "notice_criteria_id": 96
-               }
-           ]
-       },
-       "error": null
+    "success": true,
+    "response": {
+        "title": "8월 미원상사 및 관계사 각 부문 채용",
+        "url": "http://recruit.mwc.co.kr/sub02.php?mode=detail&nidx=198",
+        "salary": 3000,
+        "notice_criteria": [
+            {
+                "criteria_name": "연봉",
+                "score": 3,
+                "description": "3000",
+                "notice_criteria_id": 42
+            },
+            {
+                "criteria_name": "산업군",
+                "score": 1,
+                "description": "종합상사",
+                "notice_criteria_id": 43
+            },
+            {
+                "criteria_name": "위치(거리)",
+                "score": 1,
+                "description": "반월",
+                "notice_criteria_id": 44
+            },
+            {
+                "criteria_name": "워라밸",
+                "score": 3,
+                "description": "칼퇴",
+                "notice_criteria_id": 45
+            },
+            {
+                "criteria_name": "네임밸류",
+                "score": 1,
+                "description": "",
+                "notice_criteria_id": 46
+            },
+            {
+                "criteria_name": "(회사)성장 가능성",
+                "score": 1,
+                "description": "없음",
+                "notice_criteria_id": 47
+            },
+            {
+                "criteria_name": "사내문화",
+                "score": 1,
+                "description": "보수적임",
+                "notice_criteria_id": 48
+            },
+            {
+                "criteria_name": "복지",
+                "score": 1,
+                "description": "없음",
+                "notice_criteria_id": 49
+            }
+        ],
+        "notice_id": 6
+    },
+    "error": null
    }
    ```
 
@@ -410,63 +414,63 @@
 
    ```json
    {
-       "success": true,
-       "response": {
-           "notice_id": 12,
-           "title": "오토에버 데이터플랫폼/기준정보 부문 경력 채용",
-           "url": "https://hyundai-autoever.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=86226",
-           "notice_criteria": [
-               {
-                   "criteria_name": "연봉",
-                   "score": 3,
-                   "description": "7000",
-                   "notice_criteria_id": 89
-               },
-               {
-                   "criteria_name": "산업군",
-                   "score": 1,
-                   "description": "SI업체",
-                   "notice_criteria_id": 90
-               },
-               {
-                   "criteria_name": "위치(거리)",
-                   "score": 1,
-                   "description": "양재동",
-                   "notice_criteria_id": 91
-               },
-               {
-                   "criteria_name": "워라밸",
-                   "score": 1,
-                   "description": "헬",
-                   "notice_criteria_id": 92
-               },
-               {
-                   "criteria_name": "네임밸류",
-                   "score": 2,
-                   "description": "대표 SI",
-                   "notice_criteria_id": 93
-               },
-               {
-                   "criteria_name": "(회사)성장 가능성",
-                   "score": 1,
-                   "description": "없음",
-                   "notice_criteria_id": 94
-               },
-               {
-                   "criteria_name": "사내문화",
-                   "score": 2,
-                   "description": "나름 젊음",
-                   "notice_criteria_id": 95
-               },
-               {
-                   "criteria_name": "복지",
-                   "score": 3,
-                   "description": "차량 할인",
-                   "notice_criteria_id": 96
-               }
-           ]
-       },
-       "error": null
+    "success": true,
+    "response": {
+        "title": "8월 미원상사 및 관계사 각 부문 채용",
+        "url": "http://recruit.mwc.co.kr/sub02.php?mode=detail&nidx=198",
+        "notice_criteria": [
+            {
+                "criteria_name": "연봉",
+                "score": 3,
+                "description": "3000",
+                "notice_criteria_id": 42
+            },
+            {
+                "criteria_name": "산업군",
+                "score": 1,
+                "description": "종합상사",
+                "notice_criteria_id": 43
+            },
+            {
+                "criteria_name": "위치(거리)",
+                "score": 1,
+                "description": "반월",
+                "notice_criteria_id": 44
+            },
+            {
+                "criteria_name": "워라밸",
+                "score": 3,
+                "description": "칼퇴",
+                "notice_criteria_id": 45
+            },
+            {
+                "criteria_name": "네임밸류",
+                "score": 1,
+                "description": "",
+                "notice_criteria_id": 46
+            },
+            {
+                "criteria_name": "(회사)성장 가능성",
+                "score": 1,
+                "description": "없음",
+                "notice_criteria_id": 47
+            },
+            {
+                "criteria_name": "사내문화",
+                "score": 1,
+                "description": "보수적임",
+                "notice_criteria_id": 48
+            },
+            {
+                "criteria_name": "복지",
+                "score": 1,
+                "description": "없음",
+                "notice_criteria_id": 49
+            }
+        ],
+        "notice_id": 6
+    },
+    "error": null
    }
    ```
 
@@ -503,14 +507,47 @@
 
    
 
-## 4. 채용공고 리스트 (개발중)
+## 4. 채용공고 리스트
 
-1. URL : GET /api/v1/member/{number:memberId}/notice
+- 총점을 계산하여 내림차순으로 반환한다.
+- 총점 계산 방식 => "(1 + (키워드 가중치 * 0.1)) * 키워드 별 점수" 의 총합으로 계산
+
+1. URL : GET /api/v1/notice?memberId={number:memberId}
 2. RequestBody
    - 없음
 3. ResponseBody
+   ```json
+   {
+    "success": true,
+    "response": [
+        {
+            "title": "[신한은행] App서비스 기획/운영 경력직 채용",
+            "url": "https://shinhan.recruiter.co.kr/appsite/company/index",
+            "salary": 6500,
+            "notice_id": 2,
+            "total_score": 22.5
+        },
+        {
+            "title": "(주)아이엠비씨 직원 채용 공고",
+            "url": "https://www.imbc.com/notice/notice_2018/3671051_75022.html",
+            "salary": 4500,
+            "notice_id": 3,
+            "total_score": 20.1
+        },
+        {
+            "title": "K뱅크 규제시스템 담당자 채용",
+            "url": "https://kbank.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=109399",
+            "salary": 4200,
+            "notice_id": 4,
+            "total_score": 16.8
+        }
+    ],
+    "error": null
+   }
+   ```
 
-## 5. 채용공고 메타 타이틀 검색
+
+## 5. 채용공고 메타 타이틀 검색 <개발중>
 
 1. URL : GET /api/v1/notice/title/{string:url}
 2. RequestBody
