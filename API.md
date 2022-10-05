@@ -31,6 +31,9 @@
 
 - 회원 정보를 출력한다.
 
+
+1. URL : GET /api/v1/member/{number:member_id}
+
 2. RequestBody
 
    - 없음
@@ -60,8 +63,6 @@
       }
    }
    ```
-
-1. URL : GET /api/v1/member/{number:member_id}/keyword
 
 ## 4. 회원 키워드 출력 
 
