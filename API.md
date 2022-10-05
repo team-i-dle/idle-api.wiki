@@ -130,10 +130,9 @@
    }
    ```
 
-## 5. 키워드 순서 변경 < 개발 소스 검토 중 >
+## 5. 키워드 순서 변경
 
-- MVP 버전에서는 키워드 삭제 기능이 없으므로 used필드는 모두 true로 설정한다.
-- 사용자가 변경한 키워드만 RequestBody에 포함시켜 보내도 되지만, API는 우선 모든 키워드 정보를 보내는 것으로 정한다. (프론트와 상의하여 변경 가능)
+- 사용자가 변경한 키워드만 RequestBody에 포함시켜 보내도 되지만, API는 우선 모든 키워드 정보를 보내는 것으로 정한다.
 
 1. URL : POST /api/v1/member/{number:member_id}/keyword
 
@@ -144,7 +143,6 @@
    | member_criteria_id | number  | O    | 회원별 키워드 ID |                          |
    | criteria_name      | string  | O    | 키워드명         |                          |
    | weight             | number  | O    | 가중치           |                          |
-   | used               | boolean | O    | 사용여부         | MVP 버전에서는 모두 true |
 
    ```json
    {
@@ -152,50 +150,42 @@
            {
                "member_criteria_id": 3,
                "criteria_name": "연봉",
-               "weight": 2,
-               "used": true
+               "weight": 2
            },
            {
                "member_criteria_id": 2,
                "criteria_name": "산업군",
-               "weight": 1,
-               "used": true
+               "weight": 1
            },
            {
                "member_criteria_id": 5,
                "criteria_name": "위치(거리)",
-               "weight": 4,
-               "used": true
+               "weight": 4
            },
            {
                "member_criteria_id": 6,
                "criteria_name": "워라밸",
-               "weight": 3,
-               "used": true
+               "weight": 3
            },
            {
                "member_criteria_id": 4,
                "criteria_name": "네임밸류",
-               "weight": 6,
-               "used": true
+               "weight": 6
            },
            {
                "member_criteria_id": 1,
                "criteria_name": "(회사)성장 가능성",
-               "weight": 5,
-               "used": true
+               "weight": 5
            },
            {
                "member_criteria_id": 8,
                "criteria_name": "사내문화",
-               "weight": 7,
-               "used": true
+               "weight": 7
            },
            {
                "member_criteria_id": 7,
                "criteria_name": "복지",
-               "weight": 8,
-               "used": true
+               "weight": 8
            }
        ]
    }
@@ -205,42 +195,50 @@
 
    ```JSON
    {
-       "success": true,
-       "response": [
-           {
-               "criteria_name": "연봉",
-               "member_criteria_id": 3
-           },
-           {
-               "criteria_name": "산업군",
-               "member_criteria_id": 2
-           },
-           {
-               "criteria_name": "워라밸",
-               "member_criteria_id": 6
-           },
-           {
-               "criteria_name": "위치(거리)",
-               "member_criteria_id": 5
-           },
-           {
-               "criteria_name": "(회사)성장 가능성",
-               "member_criteria_id": 1
-           },
-           {
-               "criteria_name": "네임밸류",
-               "member_criteria_id": 4
-           },
-           {
-               "criteria_name": "사내문화",
-               "member_criteria_id": 8
-           },
-           {
-               "criteria_name": "복지",
-               "member_criteria_id": 7
-           }
-       ],
-       "error": null
+    "success": true,
+    "response": [
+        {
+            "weight": 8,
+            "member_criteria_id": 7,
+            "criteria_name": "복지"
+        },
+        {
+            "weight": 7,
+            "member_criteria_id": 8,
+            "criteria_name": "사내문화"
+        },
+        {
+            "weight": 6,
+            "member_criteria_id": 4,
+            "criteria_name": "네임밸류"
+        },
+        {
+            "weight": 5,
+            "member_criteria_id": 1,
+            "criteria_name": "(회사)성장 가능성"
+        },
+        {
+            "weight": 4,
+            "member_criteria_id": 5,
+            "criteria_name": "위치(거리)"
+        },
+        {
+            "weight": 3,
+            "member_criteria_id": 6,
+            "criteria_name": "워라밸"
+        },
+        {
+            "weight": 2,
+            "member_criteria_id": 3,
+            "criteria_name": "연봉"
+        },
+        {
+            "weight": 1,
+            "member_criteria_id": 2,
+            "criteria_name": "산업군"
+        }
+    ],
+    "error": null
    }
    ```
 
