@@ -27,7 +27,43 @@
 
 ## 2. 로그인
 
-## 3. 회원 키워드 출력 v1
+## 3. 회원 정보 출력
+
+- 회원 정보를 출력한다.
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+     "success": true,
+     "response": {
+        "id": 1,
+        "email": "namjimin@idle.com",
+        "nick_name": "남지민",
+        "role": "USER"
+     },
+     "error": null
+   }
+   ```
+
+   ```json
+   {
+      "success": false,
+      "response": null,
+      "error": {
+        "status": 404,
+        "message": "멤버 ID(5)는 존재하지 않습니다."
+      }
+   }
+   ```
+
+1. URL : GET /api/v1/member/{number:member_id}/keyword
+
+## 4. 회원 키워드 출력 
 
 - 회원별로 저장되어 있는 키워드를 출력한다.
 - MVP버전은 default로 제공되는 키워드를 사용자들이 수정할 수 없기 때문에 해당 API는 모든 사용자들에 대해서 같은 데이터를 반환한다.
@@ -93,7 +129,7 @@
    }
    ```
 
-## 4. 키워드 순서 변경 < 개발 소스 검토 중 >
+## 5. 키워드 순서 변경 < 개발 소스 검토 중 >
 
 - MVP 버전에서는 키워드 삭제 기능이 없으므로 used필드는 모두 true로 설정한다.
 - 사용자가 변경한 키워드만 RequestBody에 포함시켜 보내도 되지만, API는 우선 모든 키워드 정보를 보내는 것으로 정한다. (프론트와 상의하여 변경 가능)
@@ -101,12 +137,6 @@
 1. URL : POST /api/v1/member/{number:member_id}/keyword
 
 2. RequestParam
-
-   | 이름      | 타입   | 필수 | 설명    | 비고 |
-   | --------- | :----- | ---- | ------- | ---- |
-   | member_id | number | O    | 회원 ID |      |
-
-3. ResponseBody
 
    | 이름               | 타입    | 필수 | 설명             | 비고                     |
    | ------------------ | :------ | ---- | ---------------- | ------------------------ |
@@ -169,8 +199,6 @@
        ]
    }
    ```
-
-   
 
 4. ResponseBody
 
